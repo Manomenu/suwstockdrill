@@ -10,13 +10,16 @@ Read @AGENTS.shared.md first: the rules every repository of the stack shares. Th
 - For people: recipes also live in a module of the whole repository beside `justfile` (`tmux-dev.just`) or in a tool's folder as `<folder>/mod.just`. `just tmux-dev start` is the one way to run the stack.
 - For agents: the gate is
   `suwgate` (`Suwstockdrill.Web/node_modules/.bin/suwgate`), configured in `suwgate.yml`; `suwgate dev` runs the local stack.
-- `suwgate step e2e -- --headed` after changing anything a user clicks; the full `suwgate check` also runs the browser tests, against a fresh database of their own.
+- `suwgate step e2e -- --headed` after changing anything a user clicks; the full gate in CI also runs them, against a fresh database of their own.
 
 ## Rules
 
 - This app holds only its wiring, its own config and its feature code. What every app needs (the gate and the .NET guards, the server
   defaults and the database, the look and the components) comes from the shared packages: npm `@maniumek/suwgate` and `@maniumek/suwfrontkit`,
   NuGet `Suwgate.*` and `Suwbackkit.*`. A fix or a missing piece goes to that package, never as a copy here.
+- Take from suwgate everything that fits this repository: its profiles, guards and guard sets, hooks, the dev stack, the CI workflow, the
+  dashboard, and what each new version brings. Take nothing by force and nothing for later: no profile, guard set, step or setting that has
+  nothing to check here today.
 - A closed set of string values in a record the API sends (`contract/openapi.json`) (a kind, a reason, the name of an event) is an enum in the contract,
   never a plain string, so a consumer generates it with the types and learns of a new value from the contract, not from a copy.
 - Mutation tests run with `just mutate`.
